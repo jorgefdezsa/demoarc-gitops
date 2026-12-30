@@ -6,7 +6,6 @@ metadata:
   name: web
   namespace: web
 spec:
-  replicas: 3
   selector:
     matchLabels:
       app: web
@@ -19,5 +18,7 @@ spec:
       containers:
       - image: nginx:alpine
         name: nginx
-        resources: {}
+        resources:
+          requests:
+            cpu: 10m
 status: {}
